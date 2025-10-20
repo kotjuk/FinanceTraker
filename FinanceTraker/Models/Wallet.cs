@@ -10,7 +10,10 @@ namespace FinanceTraker.Models
     {
         public Guid Id { get; set; }
         public string? Name { get; set; }
-        public decimal Balance { get; set; }
         public virtual ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
+
+        public decimal Balance => Transactions?
+            .Where(t => t.Date <= DateTime.Now)
+            .Sum(t => t.TransactionType == TransactionType.Income ? t.Amount : -t.Amount) ?? 0;
     }
 }

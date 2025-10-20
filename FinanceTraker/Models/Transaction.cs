@@ -7,6 +7,12 @@ using System.Threading.Tasks;
 
 namespace FinanceTraker.Models
 {
+    public enum TransactionType
+    {
+        Income,
+        Expense
+    }
+
     public class Transaction
     {
         public Guid Id { get; set; }
@@ -17,6 +23,7 @@ namespace FinanceTraker.Models
         [Required]
         public DateTime Date { get; set; }
         public string? Description { get; set; }
+        public TransactionType TransactionType { get; set; }
         public Guid WalletId {  get; set; }
         public virtual Wallet? Wallet { get; set; }
         public Guid CategoryId { get; set; }

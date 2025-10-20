@@ -15,7 +15,7 @@ namespace FinanceTraker
         {
             try
             {
-                
+                Database.EnsureCreated();
                 Console.WriteLine("База данных PostgreSQL создана/подключена успешно");
             }
             catch (Exception ex)
@@ -23,6 +23,15 @@ namespace FinanceTraker
                 Console.WriteLine($"Ошибка подключения к PostgreSQL: {ex.Message}");
             }
         }
+
+        public decimal GetWalletBalance(Guid walletId)
+        {
+            return Transactions
+                .Where(t => t.WalletId == walletId && t.Date <= DateTime.UtcNow)
+                .Sum(t => t.TransactionType == TransactionType.Income ? t.Amount : -t.Amount);
+        }
+
+        
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -37,7 +46,6 @@ namespace FinanceTraker
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Настройка для DateTime
             modelBuilder.Entity<Transaction>()
                 .Property(t => t.Date)
                 .HasConversion(

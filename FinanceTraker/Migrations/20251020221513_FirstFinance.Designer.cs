@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace FinanceTraker.Migrations
 {
     [DbContext(typeof(FinanceTrakerContext))]
-    [Migration("20251007231845_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20251020221513_FirstFinance")]
+    partial class FirstFinance
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace FinanceTraker.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("FinanceTraker.Category", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Category", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,7 +42,7 @@ namespace FinanceTraker.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("FinanceTraker.Transaction", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -60,6 +60,9 @@ namespace FinanceTraker.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
+                    b.Property<int>("TransactionType")
+                        .HasColumnType("integer");
+
                     b.Property<Guid>("WalletId")
                         .HasColumnType("uuid");
 
@@ -72,14 +75,11 @@ namespace FinanceTraker.Migrations
                     b.ToTable("Transactions");
                 });
 
-            modelBuilder.Entity("FinanceTraker.Wallet", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Wallet", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
-
-                    b.Property<decimal>("Balance")
-                        .HasColumnType("numeric");
 
                     b.Property<string>("Name")
                         .HasColumnType("text");
@@ -89,15 +89,15 @@ namespace FinanceTraker.Migrations
                     b.ToTable("Wallets");
                 });
 
-            modelBuilder.Entity("FinanceTraker.Transaction", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Transaction", b =>
                 {
-                    b.HasOne("FinanceTraker.Category", "Category")
+                    b.HasOne("FinanceTraker.Models.Category", "Category")
                         .WithMany("Transactions")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FinanceTraker.Wallet", "Wallet")
+                    b.HasOne("FinanceTraker.Models.Wallet", "Wallet")
                         .WithMany("Transactions")
                         .HasForeignKey("WalletId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -108,12 +108,12 @@ namespace FinanceTraker.Migrations
                     b.Navigation("Wallet");
                 });
 
-            modelBuilder.Entity("FinanceTraker.Category", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Category", b =>
                 {
                     b.Navigation("Transactions");
                 });
 
-            modelBuilder.Entity("FinanceTraker.Wallet", b =>
+            modelBuilder.Entity("FinanceTraker.Models.Wallet", b =>
                 {
                     b.Navigation("Transactions");
                 });

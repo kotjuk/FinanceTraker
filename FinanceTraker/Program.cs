@@ -5,12 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 using (FinanceTrakerContext db = new())
 {
-
-    // Создаем категории
     var incomeCategory = new Category
     {
         Id = Guid.NewGuid(),
-        Name = "Зарплата",
+        Name = "Оклад",
         Type = CategoryType.Income
     };
 
@@ -25,35 +23,34 @@ using (FinanceTrakerContext db = new())
     db.Categories.Add(expenseCategory);
     db.SaveChanges();
 
-    // Создаем кошелек
     Wallet wallet1 = new Wallet()
     {
         Id = Guid.NewGuid(),
         Name = "Nick",
-        Balance = 12412.12m
     };
 
-    db.Wallets.Add(wallet1);
-    db.SaveChanges();
+    //db.Wallets.Add(wallet1);
+    //db.SaveChanges();
 
-    // Добавляем транзакции
     var transaction1 = new Transaction
     {
         Id = Guid.NewGuid(),
-        Amount = 50000.00m,
+        Amount = 214520.00m,
         Date = DateTime.UtcNow,
         Description = "Зарплата за месяц",
-        WalletId = wallet1.Id,
+        TransactionType = TransactionType.Income,
+        WalletId = Guid.Parse("da5ef3bd-9859-41b8-9f5c-9c62055e790d"),
         CategoryId = incomeCategory.Id
     };
 
     var transaction2 = new Transaction
     {
         Id = Guid.NewGuid(),
-        Amount = -1500.50m,
+        Amount = -5500.50m,
         Date = DateTime.UtcNow,
-        Description = "Продукты в супермаркете",
-        WalletId = wallet1.Id,
+        Description = "Покупка продуктов",
+        TransactionType = TransactionType.Expense,
+        WalletId = Guid.Parse("da5ef3bd-9859-41b8-9f5c-9c62055e790d"),
         CategoryId = expenseCategory.Id
     };
 
@@ -61,11 +58,10 @@ using (FinanceTrakerContext db = new())
     db.Transactions.Add(transaction2);
     db.SaveChanges();
 
-    // Выводим информацию
     Console.WriteLine("Кошельки:");
     foreach (var item in db.Wallets)
     {
-        Console.WriteLine($"Name: {item.Name}\tBalance: {item.Balance}");
+        Console.WriteLine($"Name: {item.Name}\t");
     }
 
     Console.WriteLine("\nКатегории:");
