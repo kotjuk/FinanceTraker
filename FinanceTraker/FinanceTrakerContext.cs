@@ -26,12 +26,24 @@ namespace FinanceTraker
 
         public decimal GetWalletBalance(Guid walletId)
         {
-            return Transactions
-                .Where(t => t.WalletId == walletId && t.Date <= DateTime.UtcNow)
-                .Sum(t => t.TransactionType == TransactionType.Income ? t.Amount : -t.Amount);
+            var income = Transactions
+                .Where(t => t.WalletId == walletId &&
+                           t.Date <= DateTime.UtcNow &&
+                           t.TransactionType == TransactionType.Income)
+                .Sum(t => t.Amount);
+
+            var expense = Transactions
+                .Where(t => t.WalletId == walletId &&
+                           t.Date <= DateTime.UtcNow &&
+                           t.TransactionType == TransactionType.Expense)
+                .Sum(t => t.Amount);
+
+            Console.WriteLine($"Доходы: {income} руб., Расходы: {expense} руб.");
+
+            return income + expense;
         }
 
-        
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

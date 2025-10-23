@@ -19,9 +19,9 @@ using (FinanceTrakerContext db = new())
         Type = CategoryType.Expense
     };
 
-    db.Categories.Add(incomeCategory);
-    db.Categories.Add(expenseCategory);
-    db.SaveChanges();
+    //db.Categories.Add(incomeCategory);
+    //db.Categories.Add(expenseCategory);
+    //db.SaveChanges();
 
     Wallet wallet1 = new Wallet()
     {
@@ -54,9 +54,10 @@ using (FinanceTrakerContext db = new())
         CategoryId = expenseCategory.Id
     };
 
-    db.Transactions.Add(transaction1);
-    db.Transactions.Add(transaction2);
-    db.SaveChanges();
+    //db.Transactions.Add(transaction1);
+    //db.Transactions.Add(transaction2);
+    //db.SaveChanges();
+
 
     Console.WriteLine("Кошельки:");
     foreach (var item in db.Wallets)
@@ -78,5 +79,6 @@ using (FinanceTrakerContext db = new())
         Console.WriteLine($"Wallet: {transaction.Wallet?.Name}\tCategory: {transaction.Category?.Name}");
         Console.WriteLine("---");
     }
+    Console.WriteLine(db.GetWalletBalance(Guid.Parse("da5ef3bd-9859-41b8-9f5c-9c62055e790d")));
 
 }
